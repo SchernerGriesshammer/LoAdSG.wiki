@@ -1,0 +1,1 @@
+LoAdSG is developed on Linux, which is the officially recommended OS. 
