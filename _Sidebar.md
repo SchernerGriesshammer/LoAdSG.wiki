@@ -1,5 +1,5 @@
 ## 
 
 1. [[Home]]
-2. [[Getting Started]]
-3. [[Installation Guide]]
+2. [[Installation Guide]]
+3. [[Quick Start Examples]]
