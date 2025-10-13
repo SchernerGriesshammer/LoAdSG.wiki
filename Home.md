@@ -4,3 +4,5 @@ Welcome to the LoAdSG wiki!
 
 
 LoAdSG (Locally Adaptive Sparse Grids) is a C++ library for solving high-dimensional elliptic partial differential equations with variable coefficients on locally adaptive sparse grids.
+
+DoxyGen Documentation: https://schernergriesshammer.github.io/LoAdSG/index.html
