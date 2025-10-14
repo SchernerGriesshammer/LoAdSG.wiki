@@ -1,4 +1,6 @@
- This example shows how to solve the Poisson equation $-\Delta u = f $ on regular sparse grids.
+ This example shows how to solve the Poisson equation 
+<img src="https://latex.codecogs.com/svg.latex?-\Delta%20u=f" alt="-\Delta u = f" /> 
+ on regular sparse grids.
  Start by including the library and definining the functions $ u=\prod_{i=1}^{d} \sin(\pi x_i) $ and $ f=-\Delta u $.
 
 ```cpp
