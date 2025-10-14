@@ -1,11 +1,18 @@
-This example shows how to solve the Poisson equation  
-![](https://texify.io/svg/%5C-Delta%20u%3Df)  
+This example shows how to solve the Helmholtz equation  
+```math
+-\Delta u + c(x)u = f
+``` 
 on regular sparse grids.  
 
 Start by including the library and defining the functions  
-![](https://texify.io/svg/u%3D%5Cprod_%7Bi%3D1%7D%5Ed%5Csin(%5Cpi%20x_i))  
-and  
-![](https://texify.io/svg/f%3D-%5CDelta%20u).
+```math
+u(x)=\prod_{i=1}^{d} \sin(\pi x_i) ,
+```
+and
+```math
+c(x)=\frac{1}{\sum_{i=1}^{d} x_i^2}
+```
+
 
 
 
@@ -29,6 +36,18 @@ double laplace_sin_func(const IndexDimension I) {
 }
 
 
+
+
+double var_coeff( double* x)
+{
+    const double sum = (x[0]*x[0])+(x[1]*x[1])+(x[2]*x[2]);
+    return 1.0/sum;
+}
+ 
+```
+
+
+```cpp
 void mpi_cout(const string &s){
     int rank = 0;
 #ifdef MY_MPI_ON
@@ -39,17 +58,7 @@ void mpi_cout(const string &s){
 #else
     cout << s  << endl;
 #endif
-
-
 }
-
-
-double var_coeff( double* x)
-{
-    const double sum = (x[0]*x[0])+(x[1]*x[1])+(x[2]*x[2]);
-    return 1.0/sum;
-}
-
 
 
 
