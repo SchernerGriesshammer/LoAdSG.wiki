@@ -1,7 +1,12 @@
- This example shows how to solve the Poisson equation 
+This example shows how to solve the Poisson equation 
 ![](https://latex.codecogs.com/svg.latex?-\Delta%20u=f)
- on regular sparse grids.
- Start by including the library and definining the functions $ u=\prod_{i=1}^{d} \sin(\pi x_i) $ and $ f=-\Delta u $.
+on regular sparse grids.  
+
+Start by including the library and defining the functions 
+![](https://latex.codecogs.com/svg.latex?u=\prod_{i=1}^{d}\sin(\pi%20x_i))
+and 
+![](https://latex.codecogs.com/svg.latex?f=-\Delta%20u).
+
 
 ```cpp
 #include "source/sparseEXPDE.h"
