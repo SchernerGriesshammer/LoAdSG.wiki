@@ -2,7 +2,7 @@ This example shows how to solve the Helmholtz equation
 ```math
 -\Delta u + c(x)u = f
 ``` 
-on regular sparse grids.  
+on regular 3-dimensional sparse grids.  
 
 Start by including the library and defining the functions  
 ```math
@@ -10,9 +10,9 @@ u(x)=\prod_{i=1}^{d} \sin(\pi x_i) ,
 ```
 and
 ```math
-c(x)=\frac{1}{\sum_{i=1}^{d} x_i^2}
+c(x)=\frac{1}{\sum_{i=1}^{d} x_i^2}.
 ```
-
+Ensure that this example is run in parallel with both OpenMP and MPI enabled.
 
 
 
@@ -45,7 +45,7 @@ double var_coeff( double* x)
 }
  
 ```
-
+The mpi_cout function is required only for outputting values.
 
 ```cpp
 void mpi_cout(const string &s){
@@ -59,6 +59,10 @@ void mpi_cout(const string &s){
     cout << s  << endl;
 #endif
 }
+```
+Start with the main function and initialize the MPI environment.
+
+```cpp
 
 
 
@@ -94,6 +98,11 @@ int main(int argc, char **argv) {
         }
     }
 
+```
+
+Specify the number of processes needed for both the matrix–vector multiplication and the storage of local stiffness matrices.
+
+```cpp
 
     int numberMVprocesses=1;
     int numberLSprocesses=num_tasks - numberMVprocesses;
